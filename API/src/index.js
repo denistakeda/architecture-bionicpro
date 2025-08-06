@@ -11,7 +11,7 @@ const app = express();
 app.use(cors());
 
 const client = jwksClient({
-  jwksUri: KEYCLOAK_PUBLIC_KEY_URL,
+  jwksUri: KEYCLOAK_PUBLIC_KEY_URL
 });
 
 function parseJwtHeader(token) {
@@ -36,7 +36,9 @@ const checkRole = async (req, res, next) => {
   const roles = verifiedToken.realm_access?.roles || [];
 
   if (!roles.includes("prothetic_user")) {
+    console.error(`user does not have privelegy "prothetic_user"`);
     res.status(403);
+    res.json({ error: "not sufficient privilegies" });
     return;
   }
 
@@ -46,7 +48,7 @@ const checkRole = async (req, res, next) => {
 app.get("/reports", checkRole, (_req, res) => {
   res.json({
     someData: "someData",
-    date: new Date().toISOString(),
+    date: new Date().toISOString()
   });
 });
 

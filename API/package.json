@@ -1,0 +1,19 @@
+{
+    "name": "api",
+    "version": "1.0.0",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "node --trace-warnings src/index.js"
+    },
+    "dependencies": {
+        "cors": "2.8.5",
+        "express": "4.21.2",
+        "jsonwebtoken": "9.0.2",
+        "jwks-rsa": "3.2.0",
+        "keycloak-connect": "21.1.2",
+        "keycloak-verify": "0.4.0",
+        "request": "2.88.2"
+    }
+}
